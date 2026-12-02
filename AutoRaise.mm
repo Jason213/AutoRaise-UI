@@ -58,6 +58,9 @@ static CGPoint oldCorrectedPoint = {0, 0};
 // An activate delay of about 10 microseconds is just high enough to ensure we always
 // find the latest focused (main)window. This value should be kept as low as possible.
 #define ACTIVATE_DELAY_MS 10
+// Delay before focusing the pane under the mouse in a window that was just raised or focused,
+// so the activation has taken effect and the app does not restore its previous pane afterwards.
+#define PANE_FOCUS_DELAY_MS 100
 
 #define SCALE_DELAY_MS 400 // The moment the mouse scaling should start, feel free to modify.
 #define SCALE_DURATION_MS (SCALE_DELAY_MS+600) // Mouse scale duration, feel free to modify.
@@ -111,7 +114,8 @@ static NSArray * const mainWindowAppsWithoutTitle =@[
     @"Calculator",
     @"Podcasts",
     @"Stickies Pro",
-    @"Reeder"
+    @"Reeder",
+    @"PDFgear"
 ];
 static NSArray * pwas = @[
     @"Chrome",
@@ -123,6 +127,8 @@ static NSArray * pwas = @[
     @"helium"
 ];
 static NSArray * AppsRaisingOnFocus = @[@"IntelliJ IDEA", @"PyCharm", @"WebStorm", @"Arc", @"Dia"];
+// Bundle ids of apps whose split panes should get keyboard focus when hovered while the window is activated
+static NSArray * const AppsFocusingPaneUnderMouse = @[@"com.cmuxterm.app"];
 static NSString * const DockBundleId = @"com.apple.dock";
 static NSString * const FinderBundleId = @"com.apple.finder";
 static NSString * const LittleSnitchBundleId = @"at.obdev.littlesnitch";
@@ -1337,6 +1343,34 @@ void onTick() {
 #ifdef FOCUS_FIRST
                         }
 #endif
+                        // cmux focuses the split pane under the mouse only on a mouse event that
+                        // arrives while it is already active. The mouse has stopped by the time the
+                        // window is activated, so give the terminal pane under the mouse keyboard
+                        // focus through the accessibility API once the activation has taken effect.
+                        if ([AppsFocusingPaneUnderMouse containsObject: [NSRunningApplication
+                            runningApplicationWithProcessIdentifier: mouseWindow_pid].bundleIdentifier]) {
+                            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, PANE_FOCUS_DELAY_MS * NSEC_PER_MSEC),
+                                dispatch_get_main_queue(), ^{
+                                CGEventRef _event = CGEventCreate(NULL);
+                                if (!_event) { return; }
+                                CGPoint point = CGEventGetLocation(_event);
+                                CFRelease(_event);
+                                AXUIElementRef _pane = NULL;
+                                if (AXUIElementCopyElementAtPosition(_accessibility_object,
+                                    point.x, point.y, &_pane) != kAXErrorSuccess) { return; }
+                                pid_t pane_pid = 0;
+                                CFStringRef _role = NULL;
+                                AXUIElementGetPid(_pane, &pane_pid);
+                                AXUIElementCopyAttributeValue(_pane, kAXRoleAttribute, (CFTypeRef *) &_role);
+                                // other roles under the mouse (sidebar, tab bar) keep the app's own focus
+                                if (pane_pid == mouseWindow_pid && _role && CFEqual(_role, kAXTextAreaRole)) {
+                                    if (verbose) { NSLog(@"Focus pane under mouse"); }
+                                    AXUIElementSetAttributeValue(_pane, kAXFocusedAttribute, kCFBooleanTrue);
+                                }
+                                if (_role) { CFRelease(_role); }
+                                CFRelease(_pane);
+                            });
+                        }
                     }
                 } else {
                     raiseTimes = 0;
