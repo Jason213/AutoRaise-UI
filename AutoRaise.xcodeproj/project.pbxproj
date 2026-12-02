@@ -14,6 +14,7 @@
 		C557DD481B988ED300E59BC9 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = C557DD461B988ED300E59BC9 /* MainMenu.xib */; };
 		C58DC14525FCEBBB00084C22 /* AutoRaise in Resources */ = {isa = PBXBuildFile; fileRef = C58DC14425FCEBBB00084C22 /* AutoRaise */; };
 		C58DC14D25FCF1C100084C22 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = C58DC14C25FCF1C100084C22 /* README.md */; };
+		7A3E1C2B2F0A4D5E00000003 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 7A3E1C2B2F0A4D5E00000004 /* Localizable.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +31,8 @@
 		C570C3762586877A00CC080F /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C58DC14425FCEBBB00084C22 /* AutoRaise */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = AutoRaise; sourceTree = "<group>"; };
 		C58DC14C25FCF1C100084C22 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		7A3E1C2B2F0A4D5E00000001 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/MainMenu.strings"; sourceTree = "<group>"; };
+		7A3E1C2B2F0A4D5E00000002 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +93,7 @@
 				C557DD421B988ED300E59BC9 /* AppDelegate.swift */,
 				C557DD441B988ED300E59BC9 /* Images.xcassets */,
 				C557DD461B988ED300E59BC9 /* MainMenu.xib */,
+				7A3E1C2B2F0A4D5E00000004 /* Localizable.strings */,
 				C557DD401B988ED300E59BC9 /* Supporting Files */,
 			);
 			path = Launcher;
@@ -151,6 +155,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
 			mainGroup = C557DD341B988ED300E59BC9;
 			productRefGroup = C557DD3E1B988ED300E59BC9 /* Products */;
@@ -172,6 +177,7 @@
 				C58DC14D25FCF1C100084C22 /* README.md in Resources */,
 				C58DC14525FCEBBB00084C22 /* AutoRaise in Resources */,
 				C557DD481B988ED300E59BC9 /* MainMenu.xib in Resources */,
+				7A3E1C2B2F0A4D5E00000003 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -254,8 +260,17 @@
 			isa = PBXVariantGroup;
 			children = (
 				C557DD471B988ED300E59BC9 /* Base */,
+				7A3E1C2B2F0A4D5E00000001 /* zh-Hans */,
 			);
 			name = MainMenu.xib;
+			sourceTree = "<group>";
+		};
+		7A3E1C2B2F0A4D5E00000004 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7A3E1C2B2F0A4D5E00000002 /* zh-Hans */,
+			);
+			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

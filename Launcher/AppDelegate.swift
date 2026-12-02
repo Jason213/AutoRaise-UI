@@ -71,9 +71,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let buildNumber: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as! String
 
     let appAbout =  "AutoRaise & Launcher\n" +
-        "Version 5.7.0, 2026-09-03\n\n" +
+        NSLocalizedString("Version", comment: "About tab: label before the version number") + " 5.7.0, 2026-09-03\n\n" +
         "©2026 Stefan Post, Lothar Haeger\n" +
-        "Icons made by https://www.flaticon.com/authors/fr"
+        NSLocalizedString("Icons made by", comment: "About tab: icon attribution") + " https://www.flaticon.com/authors/fr"
 
     let homePageUrl = "https://github.com/lhaeger/AutoRaise"
     let autoRaiseUrl = "https://github.com/sbmpost/AutoRaise"
@@ -124,12 +124,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         // "Grant Accessibility Permission" menuItem, only shown when it is missing
-        menuItemAccessibility.title = "Grant Accessibility Permission"
+        menuItemAccessibility.title = NSLocalizedString("Grant Accessibility Permission", comment: "Status menu item")
         menuItemAccessibility.action = #selector(requestAccessibility(_:))
         menu.addItem(menuItemAccessibility)
 
         //"Preferences" menuItem
-        menuItemPrefs.title = "Preferences"
+        menuItemPrefs.title = NSLocalizedString("Preferences", comment: "Status menu item")
         menuItemPrefs.action = #selector(Preferences(_:))
         menu.addItem(menuItemPrefs)
         
@@ -137,7 +137,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(NSMenuItem.separator())
         
         // "Quit" menuItem
-        menuItemQuit.title = "Quit"
+        menuItemQuit.title = NSLocalizedString("Quit", comment: "Status menu item")
         menuItemQuit.action = #selector(quitApplication(_:))
         menu.addItem(menuItemQuit)
     }
@@ -159,7 +159,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menuItemAccessibility.isHidden = trusted
         menuBarItem.button?.appearsDisabled = !trusted
         menuBarItem.button?.toolTip = trusted ? nil :
-            "AutoRaise has no accessibility permission and can not raise or focus anything"
+            NSLocalizedString("AutoRaise has no accessibility permission and can not raise or focus anything", comment: "Status item tooltip")
     }
 
     @objc func requestAccessibility(_ sender: AnyObject) {
@@ -209,7 +209,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         } catch {
             let alert = NSAlert()
             alert.alertStyle = .critical
-            alert.messageText = "Could not update the login item"
+            alert.messageText = NSLocalizedString("Could not update the login item", comment: "Alert title")
             alert.informativeText = error.localizedDescription
             alert.runModal()
         }
@@ -221,7 +221,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         guard #available(macOS 13.0, *) else {
             launchAtLoginButton.state = .off
             launchAtLoginButton.isEnabled = false
-            launchAtLoginButton.toolTip = "Requires macOS 13 or later"
+            launchAtLoginButton.toolTip = NSLocalizedString("Requires macOS 13 or later", comment: "Login item checkbox tooltip")
             return
         }
 
@@ -231,23 +231,23 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             launchAtLoginButton.toolTip = nil
         case .requiresApproval:
             launchAtLoginButton.state = .off
-            launchAtLoginButton.toolTip = "Requires approval in System Settings > General > Login Items"
+            launchAtLoginButton.toolTip = NSLocalizedString("Requires approval in System Settings > General > Login Items", comment: "Login item checkbox tooltip")
         case .notRegistered, .notFound:
             launchAtLoginButton.state = .off
             launchAtLoginButton.toolTip = nil
         @unknown default:
             launchAtLoginButton.state = .off
-            launchAtLoginButton.toolTip = "Unknown login item status"
+            launchAtLoginButton.toolTip = NSLocalizedString("Unknown login item status", comment: "Login item checkbox tooltip")
         }
     }
 
     @available(macOS 13.0, *)
     func showLoginItemApproval() {
         let alert = NSAlert()
-        alert.messageText = "Approval required"
-        alert.informativeText = "Allow AutoRaise under System Settings > General > Login Items to open it automatically when you log in."
-        alert.addButton(withTitle: "Open Login Items")
-        alert.addButton(withTitle: "Not Now")
+        alert.messageText = NSLocalizedString("Approval required", comment: "Alert title")
+        alert.informativeText = NSLocalizedString("Allow AutoRaise under System Settings > General > Login Items to open it automatically when you log in.", comment: "Alert message")
+        alert.addButton(withTitle: NSLocalizedString("Open Login Items", comment: "Alert button"))
+        alert.addButton(withTitle: NSLocalizedString("Not Now", comment: "Alert button"))
         if alert.runModal() == .alertFirstButtonReturn {
             SMAppService.openSystemSettingsLoginItems()
         }
@@ -260,10 +260,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @IBAction func autoRaiseDelay(_ sender: Any) {
         autoRaiseDelay = delaySlider.integerValue
         if (autoRaiseDelay == 0) {
-            delaySliderLabel.stringValue = "Window raise disabled"
+            delaySliderLabel.stringValue = NSLocalizedString("Window raise disabled", comment: "Raise delay slider label")
         } else {
-            delaySliderLabel.stringValue = "Delay window raise for " + String(
-                pollMillis*(autoRaiseDelay/pollMillis - 1)) + " ms"
+            delaySliderLabel.stringValue = String(format: NSLocalizedString("Delay window raise for %ld ms", comment: "Raise delay slider label"),
+                pollMillis*(autoRaiseDelay/pollMillis - 1))
         }
         self.prefs.set(autoRaiseDelay, forKey: "autoRaiseDelay")
         if autoRaiseService.isRunning {
@@ -275,10 +275,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @IBAction func autoFocusDelay(_ sender: Any) {
         autoFocusDelay = focusDelaySlider.integerValue
         if (autoFocusDelay == 0) {
-            focusDelaySliderLabel.stringValue = "Window focus disabled"
+            focusDelaySliderLabel.stringValue = NSLocalizedString("Window focus disabled", comment: "Focus delay slider label")
         } else {
-            focusDelaySliderLabel.stringValue = "Delay window focus for " + String(
-                pollMillis*(autoFocusDelay/pollMillis - 1)) + " ms"
+            focusDelaySliderLabel.stringValue = String(format: NSLocalizedString("Delay window focus for %ld ms", comment: "Focus delay slider label"),
+                pollMillis*(autoFocusDelay/pollMillis - 1))
         }
         self.prefs.set(autoFocusDelay, forKey: "autoFocusDelay")
         if autoRaiseService.isRunning {
@@ -512,16 +512,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         if (autoRaiseDelay == 0) {
-            delaySliderLabel.stringValue = "Window raise disabled"
+            delaySliderLabel.stringValue = NSLocalizedString("Window raise disabled", comment: "Raise delay slider label")
         } else {
-            delaySliderLabel.stringValue = "Delay window raise for " + String(
-                pollMillis*(autoRaiseDelay/pollMillis - 1)) + " ms"
+            delaySliderLabel.stringValue = String(format: NSLocalizedString("Delay window raise for %ld ms", comment: "Raise delay slider label"),
+                pollMillis*(autoRaiseDelay/pollMillis - 1))
         }
         if (autoFocusDelay == 0) {
-            focusDelaySliderLabel.stringValue = "Window focus disabled"
+            focusDelaySliderLabel.stringValue = NSLocalizedString("Window focus disabled", comment: "Focus delay slider label")
         } else {
-            focusDelaySliderLabel.stringValue = "Delay window focus for " + String(
-                pollMillis*(autoFocusDelay/pollMillis - 1)) + " ms"
+            focusDelaySliderLabel.stringValue = String(format: NSLocalizedString("Delay window focus for %ld ms", comment: "Focus delay slider label"),
+                pollMillis*(autoFocusDelay/pollMillis - 1))
         }
 
         enableOnLaunchButton.state = enableOnLaunch
@@ -594,8 +594,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         // update about tab contents
         aboutText.stringValue = appAbout
-        ignoreAppsEdit.placeholderString = "App1,App2,... (confirm with enter)"
-        ignoreTitlesEdit.placeholderString = "Regex1,Regex2,... (confirm with enter)"
+        ignoreAppsEdit.placeholderString = NSLocalizedString("App1,App2,... (confirm with enter)", comment: "Ignore apps field placeholder")
+        ignoreTitlesEdit.placeholderString = NSLocalizedString("Regex1,Regex2,... (confirm with enter)", comment: "Ignore titles field placeholder")
         // homepage link
         let pstyle = NSMutableParagraphStyle()
         pstyle.alignment = NSTextAlignment.center
@@ -642,9 +642,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func stopAutoRaiseMessage() {
         let alert = NSAlert()
-        alert.messageText = "Another AutoRaise instance is already running"
-        alert.informativeText = "Please stop the other instance first"
-        alert.addButton(withTitle: "Exit")
+        alert.messageText = NSLocalizedString("Another AutoRaise instance is already running", comment: "Alert title")
+        alert.informativeText = NSLocalizedString("Please stop the other instance first", comment: "Alert message")
+        alert.addButton(withTitle: NSLocalizedString("Exit", comment: "Alert button"))
         alert.beginSheetModal(for: window, completionHandler: savingHandler)
     }
 

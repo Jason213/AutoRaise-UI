@@ -1,0 +1,25 @@
+/* Simplified Chinese strings for texts set in AppDelegate.swift */
+
+"Version" = "版本";
+"Icons made by" = "图标来自";
+"Grant Accessibility Permission" = "授予辅助功能权限";
+"Preferences" = "偏好设置";
+"Quit" = "退出";
+"AutoRaise has no accessibility permission and can not raise or focus anything" = "AutoRaise 没有辅助功能权限，无法前置或聚焦任何窗口";
+"Could not update the login item" = "无法更新登录项";
+"Requires macOS 13 or later" = "需要 macOS 13 或更高版本";
+"Requires approval in System Settings > General > Login Items" = "需要在“系统设置 > 通用 > 登录项”中批准";
+"Unknown login item status" = "登录项状态未知";
+"Approval required" = "需要批准";
+"Allow AutoRaise under System Settings > General > Login Items to open it automatically when you log in." = "请在“系统设置 > 通用 > 登录项”中允许 AutoRaise，以便登录时自动打开。";
+"Open Login Items" = "打开登录项";
+"Not Now" = "以后再说";
+"Window raise disabled" = "已停用窗口前置";
+"Delay window raise for %ld ms" = "窗口前置延迟 %ld 毫秒";
+"Window focus disabled" = "已停用窗口聚焦";
+"Delay window focus for %ld ms" = "窗口聚焦延迟 %ld 毫秒";
+"App1,App2,... (confirm with enter)" = "App1,App2,…（按回车确认）";
+"Regex1,Regex2,... (confirm with enter)" = "正则1,正则2,…（按回车确认）";
+"Another AutoRaise instance is already running" = "已有另一个 AutoRaise 实例在运行";
+"Please stop the other instance first" = "请先停止另一个实例";
+"Exit" = "退出";

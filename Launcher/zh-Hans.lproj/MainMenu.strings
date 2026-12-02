@@ -1,0 +1,107 @@
+/* Simplified Chinese strings for the preferences window in Base.lproj/MainMenu.xib.
+   The disable-key combo box values (control/option/disabled) stay untranslated: AppDelegate stores them as settings. */
+
+/* AutoRaise Preferences */
+"QvC-M9-y7g.title" = "AutoRaise 偏好设置";
+
+/* Settings */
+"prW-6p-c3W.label" = "设置";
+
+/* About */
+"8wr-bA-jie.label" = "关于";
+
+/* Raise & Focus delay */
+"igU-aT-qWK.title" = "前置与聚焦延迟";
+
+/* Delay window raise for 1000 ms */
+"oGO-D2-O9I.title" = "窗口前置延迟 1000 毫秒";
+
+/* Delay window focus for 1000 ms */
+"CQG-dM-ptz.title" = "窗口聚焦延迟 1000 毫秒";
+
+/* Mouse Warp */
+"fkc-1N-4xh.title" = "鼠标指针跳转";
+
+/* Warp mouse pointer to center of activated windows */
+"c2G-na-Rzs.title" = "将鼠标指针跳转到激活窗口的中心";
+
+/* Temporarily increase cursor size after warping */
+"KC9-fr-Baa.title" = "跳转后临时放大鼠标指针";
+
+/* Only warp to windows on another screen */
+"Wq2-Ax-Sd8.title" = "仅跳转到其他屏幕上的窗口";
+
+/* Use alternative task switcher (other than command-tab) */
+"nST-1O-BWx.title" = "使用第三方应用切换器（非 Command-Tab）";
+
+/* When to enable/disable */
+"yy7-AM-oqU.title" = "启用/停用条件";
+
+/* Require mouse to stop moving before raise/focus */
+"i0d-i8-8K7.title" = "鼠标停止移动后才前置/聚焦";
+
+/* Only raise/focus with two or more screens */
+"Qm2-Rs-Bx8.title" = "仅在连接两块及以上屏幕时前置/聚焦";
+
+/* Only raise/focus when changing screen */
+"Sc2-Tv-Fz2.title" = "仅在切换到其他屏幕时前置/聚焦";
+
+/* Do not raise/focus on space change */
+"UJz-bU-cCx.title" = "切换桌面空间时不前置/聚焦";
+
+/* Key to temporarily disable AutoRaise:  */
+"7ms-Jc-4x6.title" = "临时停用 AutoRaise 的按键：";
+
+/* Invert */
+"CvG-vV-Gib.title" = "反转";
+
+/* Invert */
+"Sk2-7p-FiK.title" = "反转";
+
+/* Keyboard shortcut to enable/disable (restart required):  */
+"n7U-zS-Q1I.title" = "启用/停用快捷键（需重启生效）：";
+
+/* Ignore apps: */
+"n8h-8W-WTP.title" = "忽略的应用：";
+
+/* App1,App2,... (confirm with enter) */
+"D3Y-8l-wW9.placeholderString" = "App1,App2,…（按回车确认）";
+
+/* Ignore titles: */
+"fer-Vp-qdC.title" = "忽略的窗口标题：";
+
+/* Regex1,Regex2,... (confirm with enter) */
+"sMb-Dx-mQe.placeholderString" = "正则1,正则2,…（按回车确认）";
+
+/* Stay focused bundle ids: */
+"ulc-eZ-99x.title" = "保持焦点的应用 Bundle ID：";
+
+/* Id1,Id2,... (confirm with enter) */
+"ji5-wV-kFn.placeholderString" = "Id1,Id2,…（按回车确认）";
+
+/* Miscellaneous */
+"CyZ-za-BFO.title" = "其他";
+
+/* Mouse delta (0 = most sensitive): */
+"DYn-Z4-mJ3.title" = "鼠标移动阈值（0 = 最灵敏）：";
+
+/* 0 (confirm with enter) */
+"Gd8-Ua-y4s.placeholderString" = "0（按回车确认）";
+
+/* Poll interval in milliseconds (minimum = 20): */
+"EYb-SB-2fS.title" = "轮询间隔，单位毫秒（最小 20）：";
+
+/* 50 (confirm with enter) */
+"raA-7I-geR.placeholderString" = "50（按回车确认）";
+
+/* Note: A lower value increases responsiveness but also CPU load  */
+"BW9-Pm-wNh.title" = "注意：数值越小响应越快，但 CPU 占用也越高";
+
+/* Enable AutoRaise when app opens */
+"OgB-hb-QVC.title" = "打开应用时启用 AutoRaise";
+
+/* Open AutoRaise at login */
+"cMB-uW-dB2.title" = "登录时打开 AutoRaise";
+
+/* Hide menubar icon */
+"nRJ-K1-IHp.title" = "隐藏菜单栏图标";
