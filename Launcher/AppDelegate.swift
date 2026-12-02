@@ -71,7 +71,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let buildNumber: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as! String
 
     let appAbout =  "AutoRaise & Launcher\n" +
-        NSLocalizedString("Version", comment: "About tab: label before the version number") + " 5.7.0, 2026-09-03\n\n" +
+        NSLocalizedString("Version", comment: "About tab: label before the version number") + " 5.7.1, 2026-12-02\n\n" +
         "©2026 Stefan Post, Lothar Haeger\n" +
         NSLocalizedString("Icons made by", comment: "About tab: icon attribution") + " https://www.flaticon.com/authors/fr"
 
